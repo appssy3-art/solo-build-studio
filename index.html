@@ -89,13 +89,17 @@
     }
   </style>
 </head>
-<body class="arch-grid-bg min-h-screen antialiased selection:bg-zinc-700 selection:text-white pb-16 sm:pb-20">
+<body class="arch-grid-bg min-h-screen antialiased selection:bg-zinc-700 selection:text-white pb-16 sm:pb-20 lg:flex lg:flex-col lg:justify-center">
 
   <!-- Ambient Audio Track (Calm Lo-Fi / Acoustic Piano) -->
   <audio id="bgm" src="audio_ambient.mp3" loop preload="auto"></audio>
 
-  <!-- Container (Responsive padding for mobile) -->
-  <main class="max-w-xl mx-auto px-3.5 sm:px-4 pt-5 sm:pt-10">
+  <!-- Container (Mobile: 1-col / PC Web: Balanced 2-col Studio Layout) -->
+  <main class="w-full max-w-xl lg:max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-5 sm:pt-10 lg:pt-12">
+
+    <div class="lg:grid lg:grid-cols-12 lg:gap-8 lg:items-start">
+      <!-- LEFT COLUMN (Desktop Sticky): Hero 3D Video + Profile -->
+      <div class="lg:col-span-6 lg:sticky lg:top-10">
 
     <!-- 1. HERO ARCHITECTURAL BANNER (BLENDER 3D CONTINUOUS SEASONS VIDEO) -->
     <div class="relative w-full rounded-2xl sm:rounded-3xl overflow-hidden border border-white/[0.08] shadow-2xl bg-zinc-950">
@@ -222,10 +226,13 @@
         </div>
       </div>
     </div>
+      </div><!-- /LEFT COLUMN -->
 
+      <!-- RIGHT COLUMN: Featured Products -->
+      <div class="lg:col-span-6">
 
     <!-- 2. SECTION HEADER -->
-    <div class="flex items-center justify-between px-1 mt-6 sm:mt-8 mb-3">
+    <div class="flex items-center justify-between px-1 mt-6 sm:mt-8 lg:mt-0 mb-3">
       <div class="flex items-center gap-2">
         <span class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span>
         <h2 class="text-xs font-mono tracking-wider uppercase text-zinc-400">
@@ -431,9 +438,12 @@
 
     </div>
 
+      </div><!-- /RIGHT COLUMN -->
+    </div><!-- /DESKTOP 2-COL GRID -->
+
 
     <!-- 4. SUBTLE FOOTER -->
-    <footer class="mt-10 sm:mt-12 text-center text-[11px] sm:text-xs text-zinc-600 font-mono space-y-2">
+    <footer class="mt-10 sm:mt-12 lg:mt-14 text-center text-[11px] sm:text-xs text-zinc-600 font-mono space-y-2">
       <p>© 2026 SOLO BUILDER - H. Engineered independently.</p>
     </footer>
 
